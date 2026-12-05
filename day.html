@@ -34,10 +34,7 @@ button:hover{filter:brightness(.96)}
 <form class="add" id="f">
 <input type="text" id="name" placeholder="What are you doing?" autocomplete="off" required>
 <input type="time" id="start" step="900" required>
-<select id="dur">
-<option value="15">15 min</option><option value="30">30 min</option><option value="45">45 min</option>
-<option value="60" selected>1 h</option><option value="90">1 h 30</option><option value="120">2 h</option>
-<option value="150">2 h 30</option><option value="180">3 h</option><option value="240">4 h</option></select>
+<select id="dur"></select>
 <button class="go" type="submit">Add</button>
 </form>
 <div class="scroll" id="sc"><div class="grid" id="g"></div></div>
@@ -50,6 +47,7 @@ try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){canSto
 function key(d){return 'dayplan:'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function load(d){var k=key(d);if(canStore){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}}return mem[k]||[]}
 function save(d,items){var k=key(d);mem[k]=items;if(canStore){try{localStorage.setItem(k,JSON.stringify(items))}catch(e){}}}
+(function(){var d=document.getElementById('dur');for(var m=15;m<=480;m+=15){var o=document.createElement('option'),h=Math.floor(m/60),r=m%60;o.value=m;o.textContent=h?(h+' h'+(r?' '+r:'')):r+' min';if(m===60)o.selected=true;d.appendChild(o)}})();
 var day=new Date();day.setHours(0,0,0,0);var items=load(day),sel=null;
 function p(n){return String(n).padStart(2,'0')}
 function fmt(m){m=((m%1440)+1440)%1440;return p(Math.floor(m/60))+':'+p(m%60)}
