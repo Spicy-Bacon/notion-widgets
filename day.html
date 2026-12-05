@@ -34,7 +34,7 @@ button:hover{filter:brightness(.96)}
 <form class="add" id="f">
 <input type="text" id="name" placeholder="What are you doing?" autocomplete="off" required>
 <input type="time" id="start" step="900" required>
-<select id="dur"></select>
+<select id="dh" title="Hours"></select><select id="dm" title="Minutes"></select>
 <button class="go" type="submit">Add</button>
 </form>
 <div class="scroll" id="sc"><div class="grid" id="g"></div></div>
@@ -47,7 +47,9 @@ try{localStorage.setItem('_t','1');localStorage.removeItem('_t')}catch(e){canSto
 function key(d){return 'dayplan:'+d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
 function load(d){var k=key(d);if(canStore){try{return JSON.parse(localStorage.getItem(k)||'[]')}catch(e){}}return mem[k]||[]}
 function save(d,items){var k=key(d);mem[k]=items;if(canStore){try{localStorage.setItem(k,JSON.stringify(items))}catch(e){}}}
-(function(){var d=document.getElementById('dur');for(var m=15;m<=480;m+=15){var o=document.createElement('option'),h=Math.floor(m/60),r=m%60;o.value=m;o.textContent=h?(h+' h'+(r?' '+r:'')):r+' min';if(m===60)o.selected=true;d.appendChild(o)}})();
+(function(){var h=document.getElementById('dh'),m=document.getElementById('dm');
+for(var i=0;i<=12;i++){var o=document.createElement('option');o.value=i;o.textContent=i+' h';if(i===1)o.selected=true;h.appendChild(o)}
+[0,15,30,45].forEach(function(v){var o=document.createElement('option');o.value=v;o.textContent=v+' min';m.appendChild(o)})})();
 var day=new Date();day.setHours(0,0,0,0);var items=load(day),sel=null;
 function p(n){return String(n).padStart(2,'0')}
 function fmt(m){m=((m%1440)+1440)%1440;return p(Math.floor(m/60))+':'+p(m%60)}
@@ -91,7 +93,7 @@ document.getElementById('g').addEventListener('click',function(e){if(e.target.cl
  var r=this.getBoundingClientRect(),m=Math.floor((e.clientY-r.top)/H*60/SNAP)*SNAP;sel=null;render();
  document.getElementById('start').value=fmt(Math.max(0,Math.min(m,1440-SNAP)));document.getElementById('name').focus()});
 document.getElementById('f').onsubmit=function(e){e.preventDefault();var n=document.getElementById('name').value.trim();if(!n)return;
- var t=document.getElementById('start').value.split(':'),st=(+t[0])*60+(+t[1]),du=+document.getElementById('dur').value;
+ var t=document.getElementById('start').value.split(':'),st=(+t[0])*60+(+t[1]),du=(+document.getElementById('dh').value)*60+(+document.getElementById('dm').value);if(du<15)du=15;
  items.push({id:Date.now()+''+Math.random(),name:n,start:st,dur:Math.min(du,1440-st),color:COLORS[items.length%COLORS.length]});
  save(day,items);document.getElementById('name').value='';render()};
 function go(off){if(off===0){day=new Date();day.setHours(0,0,0,0)}else day.setDate(day.getDate()+off);items=load(day);sel=null;render();scrollTo()}
