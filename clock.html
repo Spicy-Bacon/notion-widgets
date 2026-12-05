@@ -1,0 +1,14 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Clock</title><style>
+html,body{margin:0;height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:transparent}
+body{display:flex;align-items:center;justify-content:center}
+.c{text-align:center;color:#37352f}
+.t{font-size:44px;font-weight:600;letter-spacing:1px;font-variant-numeric:tabular-nums}
+.s{font-size:20px;opacity:.45;margin-left:4px}
+.d{font-size:14px;opacity:.6;margin-top:4px}
+@media (prefers-color-scheme:dark){.c{color:#e6e6e4}}
+</style></head><body><div class="c"><div class="t"><span id="hm"></span><span class="s" id="sec"></span></div><div class="d" id="dt"></div></div>
+<script>
+function p(n){return String(n).padStart(2,'0')}
+function tick(){var n=new Date();document.getElementById('hm').textContent=p(n.getHours())+':'+p(n.getMinutes());document.getElementById('sec').textContent=p(n.getSeconds());document.getElementById('dt').textContent=n.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})}
+tick();setInterval(tick,1000);
+</script></body></html>
