@@ -6,7 +6,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent;color:var(--fg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;font-size:13px}
 .wrap{max-width:720px;margin:0 auto;padding:0}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:8px;padding-right:110px}
 .top .d{font-weight:600;font-size:15px}
 .nav{display:flex;gap:4px;align-items:center}
 button{font:inherit;color:inherit;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
@@ -30,7 +30,7 @@ button:hover{filter:brightness(.96)}
 .now:before{content:"";position:absolute;left:0;top:-4px;width:10px;height:10px;border-radius:50%;background:var(--now)}
 .hint{color:var(--muted);font-size:11px;margin-top:6px}
 </style></head><body><div class="wrap">
-<div class="top"><div class="d" id="date"></div><div class="nav"><button id="prev">‹</button><button id="today">Today</button><button id="next">›</button></div></div>
+<div class="top"><div class="nav"><button id="prev">‹</button><button id="today">Today</button><button id="next">›</button></div><div class="d" id="date"></div></div>
 <form class="add" id="f">
 <input type="text" id="name" placeholder="What are you doing?" autocomplete="off" required>
 <input type="time" id="start" step="900" required>
