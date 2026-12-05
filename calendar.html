@@ -1,26 +1,24 @@
 <!doctype html><html><head><meta charset="utf-8"><title>Calendar</title><style>
-html,body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:transparent;color:#37352f}
-@media (prefers-color-scheme:dark){html,body{color:#e6e6e4}}
-.w{max-width:260px;margin:6px auto;font-size:12px}
-.h{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-weight:600;font-size:14px}
-.h button{background:none;border:none;color:inherit;font-size:16px;cursor:pointer;opacity:.5;padding:0 6px}
-.h button:hover{opacity:1}
-.g{display:grid;grid-template-columns:repeat(7,1fr);gap:2px;text-align:center}
-.g div{padding:4px 0;border-radius:6px;font-variant-numeric:tabular-nums}
-.dn{opacity:.45;font-size:11px}
-.o{opacity:.25}
-.td{background:#eb5757;color:#fff;font-weight:600}
-</style></head><body><div class="w"><div class="h"><button id="pv">‹</button><span id="m"></span><button id="nx">›</button></div><div class="g" id="g"></div></div>
+html,body{margin:0;height:100%;background:transparent;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif}
+body{display:flex;align-items:center;justify-content:center}
+.card{display:flex;align-items:stretch;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.12);background:#fff;color:#37352f}
+.l{background:#eb5757;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 12px;min-width:46px}
+.mo{font-size:10px;font-weight:700;letter-spacing:1.5px}
+.dd{font-size:22px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.r{display:flex;gap:2px;align-items:center;padding:6px 8px}
+.r div{display:flex;flex-direction:column;align-items:center;width:22px;font-size:11px;font-variant-numeric:tabular-nums;border-radius:5px;padding:2px 0}
+.r span{font-size:9px;opacity:.5}
+.r .on{background:rgba(235,87,87,.12);color:#eb5757;font-weight:700}
+.r .on span{opacity:1}
+@media (prefers-color-scheme:dark){.card{background:#252525;color:#e6e6e4}}
+</style></head><body><div class="card"><div class="l"><div class="mo" id="mo"></div><div class="dd" id="dd"></div></div><div class="r" id="wk"></div></div>
 <script>
-var v=new Date();v.setDate(1);
-function r(){var g=document.getElementById('g');g.innerHTML='';
-['M','T','W','T','F','S','S'].forEach(function(d){var e=document.createElement('div');e.className='dn';e.textContent=d;g.appendChild(e)});
-var y=v.getFullYear(),mo=v.getMonth();document.getElementById('m').textContent=v.toLocaleDateString('en-GB',{month:'long',year:'numeric'});
-var off=(new Date(y,mo,1).getDay()+6)%7,days=new Date(y,mo+1,0).getDate(),prev=new Date(y,mo,0).getDate(),t=new Date();
-for(var i=0;i<42;i++){var e=document.createElement('div'),n=i-off+1;
-if(n<1){e.textContent=prev+n;e.className='o'}else if(n>days){e.textContent=n-days;e.className='o'}else{e.textContent=n;if(y===t.getFullYear()&&mo===t.getMonth()&&n===t.getDate())e.className='td'}
-g.appendChild(e)}}
-document.getElementById('pv').onclick=function(){v.setMonth(v.getMonth()-1);r()};
-document.getElementById('nx').onclick=function(){v.setMonth(v.getMonth()+1);r()};
-r();
+function draw(){var t=new Date(),wk=document.getElementById('wk');wk.innerHTML='';
+document.getElementById('mo').textContent=t.toLocaleDateString('en-GB',{month:'short'}).toUpperCase();
+document.getElementById('dd').textContent=t.getDate();
+var mon=new Date(t);mon.setDate(t.getDate()-((t.getDay()+6)%7));
+['M','T','W','T','F','S','S'].forEach(function(l,i){var d=new Date(mon);d.setDate(mon.getDate()+i);
+var e=document.createElement('div');if(d.toDateString()===t.toDateString())e.className='on';
+e.innerHTML='<span>'+l+'</span>'+d.getDate();wk.appendChild(e)})}
+draw();setInterval(draw,60000);
 </script></body></html>
